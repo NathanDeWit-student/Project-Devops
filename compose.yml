@@ -22,10 +22,10 @@ services:
       - LIBRARY_PATH=/library
       - DATA_PATH=/data
       - WORKERS=1
-      - SECRET_KEY=574e0ed9a235f261a389ab03a573cafb846eaef9f7ce3228d6b338c0de8c
+      - SECRET_KEY=${GRIM_SECRET_KEY}
     volumes:
-      - C:\Users\nadja\Documents\Grimoire\library:/library
-      - C:\Users\nadja\Documents\Grimoire\data:/data
+      - ${GRIM_LIBRARY_PATH}:/library
+      - Grim-data:/data
 
   
 volumes:
@@ -33,4 +33,4 @@ volumes:
   Lock-sprites:
   Lock-trainers:
   Lock-covers:
-  
+  Grim-data: 
