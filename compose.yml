@@ -5,17 +5,32 @@ services:
       - "3000:3000"
     environment:
       - DATABASE_URL=file:/app/db/nuzlocke.db
-      # - DEFAULT_SHELL_COLOR=blue                  # optional: green (default), red, blue or yellow
-      # - DEFAULT_LANGUAGE=en                       # optional: de, en, fr, es or it
+      - DEFAULT_SHELL_COLOR=yellow                  # optional: green (default), red, blue or yellow
     volumes:
-      - db:/app/db
-      - sprites:/app/public/pokemon-sprites
-      - trainers:/app/public/trainers
-      - covers:/app/public/covers
+      - Lock-db:/app/db
+      - Lock-sprites:/app/public/pokemon-sprites
+      - Lock-trainers:/app/public/trainers
+      - Lock-covers:/app/public/covers
     restart: unless-stopped
+  grimoire:
+    image: hunterreadca/grimoire:1.12
+    container_name: grimoire
+    restart: unless-stopped
+    ports:
+      - "9481:9481"
+    environment:
+      - LIBRARY_PATH=/library
+      - DATA_PATH=/data
+      - WORKERS=1
+      - SECRET_KEY=574e0ed9a235f261a389ab03a573cafb846eaef9f7ce3228d6b338c0de8c
+    volumes:
+      - C:\Users\nadja\Documents\Grimoire\library:/library
+      - C:\Users\nadja\Documents\Grimoire\data:/data
 
+  
 volumes:
-  db:
-  sprites:
-  trainers:
-  covers:
+  Lock-db:
+  Lock-sprites:
+  Lock-trainers:
+  Lock-covers:
+  
