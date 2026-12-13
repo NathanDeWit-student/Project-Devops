@@ -1,0 +1,7 @@
+[
+    {"id": 1, "olod": "security project analysis", "datum": "11/01/2027", "beschrijving": "Mondelinge verdediging blueprint" },
+    {"id": 2, "olod": "devops", "datum": "12/01/2027 09:00-11:00", "beschrijving": "Examen devops" },
+    {"id": 3, "olod": "analysis", "datum": "19/01/2027 13:00-15:00", "beschrijving": "Schriftelijk examen theorie + oefeningen" },
+    {"id": 4, "olod": "python OOP", "datum": "21/01/2027 09:00-12:00", "beschrijving": "Schriftelijk examen" },
+    {"id": 5, "olod": "Web programming", "datum": "22/01/2027 09:00-11:00", "beschrijving": "Schriftelijk examen open boek" }
+]
