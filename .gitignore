@@ -1,5 +1,8 @@
 .env
 
+local.key
+local.crt
+
 logs
 *.log
 npm-debug.log*

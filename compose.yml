@@ -1,8 +1,7 @@
 services:
   lockstep:
     image: ghcr.io/smiei/lockstep:latest
-    ports:
-      - "3000:3000"
+    cotainer_name: lockstep
     environment:
       - DATABASE_URL=file:/app/db/nuzlocke.db
       - DEFAULT_SHELL_COLOR=yellow                  # optional: green (default), red, blue or yellow
@@ -11,13 +10,18 @@ services:
       - Lock-sprites:/app/public/pokemon-sprites
       - Lock-trainers:/app/public/trainers
       - Lock-covers:/app/public/covers
+    networks:
+      - proxy
     restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.lockstep.whoami.rule=Host(`lockstep.docker.localhost`)"
+      - "traefik.http.lockstep.whoami.entrypoints=websecure"
+      - "traefik.http.lockstep.whoami.tls=true"
   grimoire:
     image: hunterreadca/grimoire:1.12
     container_name: grimoire
     restart: unless-stopped
-    ports:
-      - "9481:9481"
     environment:
       - LIBRARY_PATH=/library
       - DATA_PATH=/data
@@ -26,10 +30,25 @@ services:
     volumes:
       - ${GRIM_LIBRARY_PATH}:/library
       - Grim-data:/data
+    networks:
+      -proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.grimoire.rule=Host(`grimoire.docker.localhost`)"
+      - "traefik.http.routers.grimoire.entrypoints=websecure"
+      - "traefik.http.routers.grimoire.tls=true"
   api:
     build: ./API
+    container_name: api
     depends_on:
       - db-api
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.api.rule=Host(`api.docker.localhost`)"
+      - "traefik.http.routers.api.entrypoints=websecure"
+      - "traefik.http.routers.api.tls=true"
   db-api:
     image: mysql:26.10.0.1
     environement:
@@ -39,8 +58,57 @@ services:
       - "3306:3306"
     volumes:
       - db-api-data:/var/lib/mysql
+  traefik:
+    image: traefik:v3.8
+    container_name: traefik
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
 
-  
+    networks:
+      - proxy
+    ports:
+      - "80:80"
+      - "443:443"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./certs:/certs:ro
+      - ./dynamic:/dynamic:ro
+
+    command:
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
+      - "--entrypoints.websecure.address=:443"
+      - "--entrypoints.websecure.http.tls=true"
+
+      - "--providers.file.filename=/dynamic/tls.yaml"
+
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=proxy
+
+      - "--api.dashboard=true"
+      - "--api.insecure=false"
+
+      - "--log.level=INFO"
+      - "--accesslog=true"
+      - "--metrics.prometheus=true"
+    labels:
+      - "traefik.enable=true"
+
+      # Dashboard router
+      - "traefik.http.routers.dashboard.rule=Host(`dashboard.docker.localhost`)"
+      - "traefik.http.routers.dashboard.entrypoints=websecure"
+      - "traefik.http.routers.dashboard.service=api@internal"
+      - "traefik.http.routers.dashboard.tls=true"
+
+      - "traefik.http.middlewares.dashboard-auth.basicauth.users=${TRAEFIK_HASH}"
+      - "traefik.http.routers.dashboard.middlewares=dashboard-auth@docker"
+
+
 volumes:
   Lock-db:
   Lock-sprites:
@@ -48,3 +116,7 @@ volumes:
   Lock-covers:
   Grim-data:
   db-api-data:
+
+networks:
+  proxy:
+    name: proxy
