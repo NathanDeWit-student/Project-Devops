@@ -6,10 +6,11 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 const access: ConnectionOptions = {
-    host: "localhost",
+    host: "db-api",
     user: "root",
     password: process.env.MYSQL_ROOT_PASSWORD,
-    database: process.env.MYSQL_DATABASE
+    database: process.env.MYSQL_DATABASE,
+    allowPublicKeyRetrieval: true
 }
 let databaseConnection: Connection;
 
@@ -51,6 +52,10 @@ async function exit(): Promise<void> {
         process.exit(1);
     }
     process.exit(0);
+}
+
+async function sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export async function connect(): Promise<void> {

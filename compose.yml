@@ -40,8 +40,10 @@ services:
   api:
     build: ./API
     container_name: api
+    restart: unless-stopped
     depends_on:
-      - db-api
+      db-api:
+        condition: service_healthy
     networks:
       - proxy
     labels:
@@ -50,14 +52,23 @@ services:
       - "traefik.http.routers.api.entrypoints=websecure"
       - "traefik.http.routers.api.tls=true"
   db-api:
-    image: mysql:26.10.0.1
+    image: mysql:8.4
+    restart: unless-stopped
+    container_name: db-api
     environment:
-      MYSQL_ROOT_PASSWROD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
     ports:
       - "3306:3306"
     volumes:
       - db-api-data:/var/lib/mysql
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
   traefik:
     image: traefik:v3.8
     container_name: traefik
