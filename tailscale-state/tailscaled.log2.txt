@@ -1,0 +1,19 @@
+{"logtail":{"client_time":"2026-12-14T20:15:13.140446558Z","proc_id":3584752027,"proc_seq":186},"metrics":"I1c1cI1e1aI2002N48controlclient_map_response_map_deltaS3802N60controlclient_map_response_handled_incrementallyS3a02I2c01N4clocalbackend_netmap_delta_peer_removedS3c02","text":"tailscaled got signal terminated; shutting down\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.143883668Z","proc_id":3584752027,"proc_seq":187},"text":"control: client.Shutdown ...\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.147002373Z","proc_id":3584752027,"proc_seq":188},"v":1,"text":"control: authRoutine: context done.\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.151189275Z","proc_id":3584752027,"proc_seq":189},"text":"control: authRoutine: exiting\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.156005973Z","proc_id":3584752027,"proc_seq":190},"text":"control: updateRoutine: exiting\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.159127853Z","proc_id":3584752027,"proc_seq":191},"v":1,"text":"control: PollNetMap: context canceled\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.163712772Z","proc_id":3584752027,"proc_seq":192},"text":"control: mapRoutine: exiting\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.167761117Z","proc_id":3584752027,"proc_seq":193},"text":"control: Client.Shutdown done.\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.170850263Z","proc_id":3584752027,"proc_seq":194},"text":"ipnext: work queue shutdown failed: execqueue shut down\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.17396904Z","proc_id":3584752027,"proc_seq":195},"text":"magicsock: closing connection to derp-4 (conn-close), age 13m0s\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.178159476Z","proc_id":3584752027,"proc_seq":196},"text":"magicsock: 0 active derp conns\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.186856852Z","proc_id":3584752027,"proc_seq":197},"v":2,"text":"wg: Routine: receive incoming mkReceiveFunc - stopped\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.189297373Z","proc_id":3584752027,"proc_seq":198},"v":2,"text":"wg: Routine: receive incoming mkReceiveFunc - stopped\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.190921539Z","proc_id":3584752027,"proc_seq":199},"v":1,"text":"warning: fakeRouter.Close: not implemented.\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.192278471Z","proc_id":3584752027,"proc_seq":200},"v":2,"text":"wg: Device closing\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.194622317Z","proc_id":3584752027,"proc_seq":201},"v":2,"text":"wg: Routine: receive incoming receiveDERP - stopped\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.197179497Z","proc_id":3584752027,"proc_seq":202},"v":2,"text":"wg: Device closed\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.199469847Z","proc_id":3584752027,"proc_seq":203},"text":"flushing log.\n"}
+{"logtail":{"client_time":"2026-12-14T20:15:13.201246511Z","proc_id":3584752027,"proc_seq":204},"text":"logger closing down\n"}

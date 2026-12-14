@@ -1,0 +1,16 @@
+entryPoints:
+  dns-udp:
+    address: ":2222"
+    reusePort: true
+    asDefault: true
+    transport:
+      lifeCycle:
+        requestAcceptGraceTimeout: 5s
+        graceTimeOut: 10s
+      respondingTimeouts:
+        readTimeout: 30s
+        writeTimeout: 30s
+        idleTimeout: 60s
+
+udp:
+  timeout: 30s
