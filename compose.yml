@@ -74,7 +74,7 @@ services:
   start-pagina:
     build: ./page
     container_name: mainpage
-    restar: unless-stopped
+    restart: unless-stopped
     networks:
       funnel:
         ipv4_address: 172.20.0.8
