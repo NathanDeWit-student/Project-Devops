@@ -81,6 +81,7 @@ services:
     ports:
       - "80:80"
       - "443:443"
+      - "2222:2222/udp"
 
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -118,21 +119,22 @@ services:
       - "traefik.http.middlewares.dashboard-auth.basicauth.users=${TRAEFIK_HASH}"
       - "traefik.http.routers.dashboard.middlewares=dashboard-auth@docker"
 
-  ts-test:
-    image: tailscale/tailscale:v1.20
-    container_name: ts-test
-    hostname: authkey-test
-    environment:
-      - TS_AUTHKEY=${TAILSCALEKEY}
-      - TS_STATE_DIR=/var/lib/tailscale
-      - TS_USERSPACE=false
-    volumes:
-      - ts-authkey-test:/var/lib/tailscale
-      - /dev/net/yun:/dev/net/tun
-    cap_add:
-      - net_admin
-      - sys_module
+      - "traefik.udp.routers.my-udp-router.entrypoints=udp-ep,dns"
+      - "traefik.udp.routers.my-udp-router.service=my-udp-service"      
+
+
+  hkmp:
+    image: maximalmax90/hkmpserver:latest
+    container_name: hkmp
     restart: unless-stopped
+    environment:
+      PORT: 2222
+    volumes:
+      - hkmp-data:/data
+    stop_grace_period: 40s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.udp.routers.hkmp-udp.entrypoints=mc-udp"
 
 
 volumes:
@@ -143,6 +145,7 @@ volumes:
   Grim-data:
   db-api-data:
   ts-authkey-test:
+  hkmp-data:
 
 networks:
   proxy:
