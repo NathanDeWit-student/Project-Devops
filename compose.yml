@@ -1,7 +1,7 @@
 services:
   lockstep:
     image: ghcr.io/smiei/lockstep:latest
-    cotainer_name: lockstep
+    container_name: lockstep
     environment:
       - DATABASE_URL=file:/app/db/nuzlocke.db
       - DEFAULT_SHELL_COLOR=yellow                  # optional: green (default), red, blue or yellow
@@ -31,7 +31,7 @@ services:
       - ${GRIM_LIBRARY_PATH}:/library
       - Grim-data:/data
     networks:
-      -proxy
+      - proxy
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.grimoire.rule=Host(`grimoire.docker.localhost`)"
@@ -51,7 +51,7 @@ services:
       - "traefik.http.routers.api.tls=true"
   db-api:
     image: mysql:26.10.0.1
-    environement:
+    environment:
       MYSQL_ROOT_PASSWROD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
     ports:
@@ -88,7 +88,7 @@ services:
 
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
-      - "--providers.docker.network=proxy
+      - "--providers.docker.network=proxy"
 
       - "--api.dashboard=true"
       - "--api.insecure=false"
@@ -99,7 +99,6 @@ services:
     labels:
       - "traefik.enable=true"
 
-      # Dashboard router
       - "traefik.http.routers.dashboard.rule=Host(`dashboard.docker.localhost`)"
       - "traefik.http.routers.dashboard.entrypoints=websecure"
       - "traefik.http.routers.dashboard.service=api@internal"
