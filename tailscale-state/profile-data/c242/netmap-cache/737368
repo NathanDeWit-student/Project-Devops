@@ -1,1 +1,0 @@
-{"SSHPolicy":{"rules":[{"principals":[{"nodeIP":"100.115.87.99"},{"nodeIP":"100.79.79.90"},{"nodeIP":"fd7a:115c:a1e0::1239:5764"},{"nodeIP":"fd7a:115c:a1e0::2239:4f5c"}],"sshUsers":{"*":"=","0":"","root":"root"},"action":{"holdAndDelegate":"https://unused/machine/ssh/action/$SRC_NODE_ID/to/$DST_NODE_ID?local_user=$LOCAL_USER"}}]}}

@@ -58,56 +58,27 @@ services:
       timeout: 20s
       retries: 10
 
-  traefik:
-    image: traefik:v3.8
-    container_name: traefik
-    restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
-    ports: 
-      - 8080:8080
-    networks:
-      proxy:
-      funnel:
-        ipv4_address: 172.20.0.3
-
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ./certs:/certs:ro
-      - ./dynamic:/dynamic:ro
-
-    command:
-      - "--api.insecure=true"
-      - "--providers.docker=true"
-      - "--entrypoints.web.address=:80"
-    labels:
-      - "traefik.enable=true"
-
-      - "traefik.http.routers.dashboard.rule=Host(`dashboard.docker.localhost`)"
-      - "traefik.http.routers.dashboard.service=api@internal"
-      - "traefik.http.routers.dashboard.tls=false"
-
-      - "traefik.http.middlewares.dashboard-auth.basicauth.users=${TRAEFIK_HASH}"
-      - "traefik.http.routers.dashboard.middlewares=dashboard-auth@docker"
-
-      - "traefik.udp.routers.my-udp-router.entrypoints=dns-udp,dns"
-      - "traefik.udp.routers.my-udp-router.service=my-udp-service"      
-
-
   hkmp:
-    image: maximalmax90/hkmpserver:latest
+    image: maximalmax90/hkmpserver:v2.4.3
     container_name: hkmp
     restart: unless-stopped
     networks:
-      - proxy
+      funnel:
+        ipv4_address: 172.20.0.7
     environment:
       PORT: 2222
     volumes:
       - hkmp-data:/data
     stop_grace_period: 40s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.udp.routers.hkmp-udp.entrypoints=udp-ep"
+
+  start-pagina:
+    build: ./page
+    container_name: mainpage
+    restar: unless-stopped
+    networks:
+      funnel:
+        ipv4_address: 172.20.0.8
+
 
   netbird-client:
     container_name: netbird-client
