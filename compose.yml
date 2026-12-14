@@ -26,6 +26,19 @@ services:
     volumes:
       - ${GRIM_LIBRARY_PATH}:/library
       - Grim-data:/data
+  api:
+    build: ./API
+    depends_on:
+      - db-api
+  db-api:
+    image: mysql:26.10.0.1
+    environement:
+      MYSQL_ROOT_PASSWROD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-api-data:/var/lib/mysql
 
   
 volumes:
@@ -33,4 +46,5 @@ volumes:
   Lock-sprites:
   Lock-trainers:
   Lock-covers:
-  Grim-data: 
+  Grim-data:
+  db-api-data:

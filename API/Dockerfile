@@ -1,5 +1,6 @@
 From node:24
 WORKDIR /USR/local/app
-copy app ./
+COPY app ./
+COPY ../.env ./app
 RUN npm install
 CMD ["node index.ts"]

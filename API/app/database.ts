@@ -1,14 +1,15 @@
 import mysql, { type Connection, type ConnectionOptions, type FieldPacket, type ResultSetHeader, type RowDataPacket } from "mysql2/promise";
 import initialexamens from "./examens.json" with { type: "json" };
 import type { examen } from "./types";
+import dotenv from 'dotenv'
 
-
+dotenv.config()
 
 const access: ConnectionOptions = {
     host: "localhost",
     user: "root",
-    password: "webprogramming",
-    database: "webontwikkeling"
+    password: process.env.MYSQL_ROOT_PASSWORD,
+    database: process.env.MYSQL_DATABASE
 }
 let databaseConnection: Connection;
 
